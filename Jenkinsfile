@@ -14,6 +14,14 @@ pipeline {
             }
         }
 
+        stage('Verify Environment') {
+            steps {
+                sh 'java -version'
+                sh 'mvn -version'
+                sh 'find . -name pom.xml'
+            }
+        }
+
         stage('Checkout from SCM') {
             steps {
                 git branch: 'main',
