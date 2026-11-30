@@ -42,7 +42,7 @@ pipeline {
 
         stage('SonarQube Analysis') {
             steps {
-                withSonarQubeEnv('sonarqube-server', credentialsId: 'jenkins-sonarqube') {
+                withSonarQubeEnv('jenkins-sonarqube', credentialsId: 'jenkins-sonarqube') {
                     sh 'mvn sonar:sonar'
                 }
             }
