@@ -7,18 +7,9 @@ pipeline {
     }
 
     stages {
-
         stage('Cleanup Workspace') {
             steps {
                 cleanWs()
-            }
-        }
-
-        stage('Verify Environment') {
-            steps {
-                sh 'java -version'
-                sh 'mvn -version'
-                sh 'find . -name pom.xml'
             }
         }
 
@@ -26,7 +17,14 @@ pipeline {
             steps {
                 git branch: 'main',
                     credentialsId: 'github',
-                    url: 'https://github.com/varmaprabhakar18/register-app'
+                    url: 'https://github.com/varmaprabhakar18/register-app.git'
+            }
+        }
+
+        stage('Verify Environment') {
+            steps {
+                sh 'java -version'
+                sh 'mvn -version'
             }
         }
 
@@ -41,12 +39,13 @@ pipeline {
                 sh 'mvn test'
             }
         }
-stage('SonarQube Analysis') {
-    steps {
-        withSonarQubeEnv('SonarQube') {
-            sh 'mvn clean verify org.sonarsource.scanner.maven:sonar-maven-plugin:5.1.0.4751:sonar'
+
+        stage('SonarQube Analysis') {
+            steps {
+                withSonarQubeEnv('SonarQube') {
+                    sh 'mvn sonar:sonar'
+                }
+            }
         }
-    }
-}
     }
 }
