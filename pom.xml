@@ -19,7 +19,7 @@
     <!-- SonarQube project configuration -->
     <sonar.projectKey>register-app</sonar.projectKey>
     <sonar.projectName>Register App</sonar.projectName>
-    <sonar.host.url>http://3.108.59.242:9000</sonar.host.url>
+    <sonar.host.url>http://172.31.13.64:9000/</sonar.host.url>
   </properties>
 
   <modules>
