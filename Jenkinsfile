@@ -41,14 +41,12 @@ pipeline {
                 sh 'mvn test'
             }
         }
-               stage("SonarQube Analysis"){
-           steps {
-	           script {
-		        withSonarQubeEnv(credentialsId: 'jenkins-sonarqube') { 
-                        sh "mvn sonar:sonar"
-		        }
-	           }	
-           }
-       }
+stage('SonarQube Analysis') {
+    steps {
+        withSonarQubeEnv('SonarQube') {
+            sh 'mvn clean verify org.sonarsource.scanner.maven:sonar-maven-plugin:5.1.0.4751:sonar'
+        }
+    }
+}
     }
 }
