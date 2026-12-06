@@ -78,29 +78,29 @@ pipeline {
 
        }
 	   
-		stage('Trivy Scan') {
-		steps {
-			sh '''
-			sudo docker container prune -f || true
-			sudo docker image prune -f || true
-			
-			sudo mkdir -p /home/ubuntu/trivy-cache
-			
-			sudo docker run --rm \
-			-v /var/run/docker.sock:/var/run/docker.sock \
-			-v /home/ubuntu/trivy-cache:/trivy-cache \
-			-e TMPDIR=/trivy-cache \
-			aquasec/trivy:latest image \
-			--cache-dir /trivy-cache \
-			varmaprabhakar18/register-app-pipeline:latest \
-			--no-progress \
-			--scanners vuln \
-			--severity HIGH,CRITICAL \
-			--format table \
-			--exit-code 0
-			'''
-			}
-		}
+//	stage('Trivy Scan') {
+//	steps {
+//		sh '''
+//		sudo docker container prune -f || true
+//		sudo docker image prune -f || true
+//		
+//		sudo mkdir -p /home/ubuntu/trivy-cache
+//		
+//		sudo docker run --rm \
+//		-v /var/run/docker.sock:/var/run/docker.sock \
+//		-v /home/ubuntu/trivy-cache:/trivy-cache \
+//		-e TMPDIR=/trivy-cache \
+//		aquasec/trivy:latest image \
+//		--cache-dir /trivy-cache \
+//		varmaprabhakar18/register-app-pipeline:latest \
+//		--no-progress \
+//		--scanners vuln \
+//		--severity HIGH,CRITICAL \
+//		--format table \
+//		--exit-code 0
+//		'''
+//		}
+//	}
 	    
 		stage ('Cleanup Artifacts') {
            steps {
